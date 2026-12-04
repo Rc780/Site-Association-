@@ -309,6 +309,12 @@
 
   const dateArticle = (iso) => dateLongue(versDate(iso), { semaine: false });
 
+  /* Rubrique principale (« categorie ») et « autresRubriques » facultatives d'un article */
+  function rubriquesArticle(a) {
+    const autres = Array.isArray(a.autresRubriques) ? a.autresRubriques : String(a.autresRubriques || "").split(",");
+    return [...new Set([a.categorie, ...autres].map((r) => String(r || "").trim()).filter(Boolean))];
+  }
+
   function tempsLecture(a) {
     const mots = String(a.contenu || "").trim().split(/\s+/).length;
     return Math.max(1, Math.round(mots / 200));
@@ -588,10 +594,21 @@
     });
   }
 
+  /* Listes d'articles. data-rubrique : seulement les articles de cette rubrique (principale ou autre) ;
+     data-exclure : slugs à ne pas afficher, séparés par des virgules. Une liste filtrée et vide
+     masque le bloc qui la contient ([data-bloc-articles]). */
   function blocsArticles() {
     document.querySelectorAll("[data-articles]").forEach((zone) => {
       const limite = Number(zone.dataset.limite) || 3;
-      const liste = articles().slice(0, limite);
+      const rubrique = (zone.dataset.rubrique || "").trim();
+      const exclus = (zone.dataset.exclure || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const liste = articles()
+        .filter((a) => (!rubrique || rubriquesArticle(a).includes(rubrique)) && !exclus.includes(a.slug))
+        .slice(0, limite);
+      if (!liste.length && rubrique) {
+        const bloc = zone.closest("[data-bloc-articles]");
+        if (bloc) { bloc.hidden = true; return; }
+      }
       zone.innerHTML = liste.length
         ? `<div class="grille-articles">${liste.map(carteArticle).join("")}</div>`
         : `<p class="vide">Les premiers articles arrivent bientôt.</p>`;
@@ -678,7 +695,7 @@
     dateLongue, heure, fMoisAnnee, numeroJour,
     occurrences, aVenir, nomCategorie, plageHoraire, plageDates, blocDate, ligneEvenement,
     ics, lienGoogle, telecharger, copier,
-    articles, lienArticle, dateArticle, tempsLecture, couverture, carteArticle, markdown
+    articles, rubriquesArticle, lienArticle, dateArticle, tempsLecture, couverture, carteArticle, markdown
   });
 
   // Le nom de l'association se règle dans l'administration : on l'applique au titre de l'onglet

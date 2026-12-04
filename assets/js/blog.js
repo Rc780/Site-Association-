@@ -14,10 +14,7 @@
 
   // Rubrique principale (« categorie »), plus les « autresRubriques » facultatives :
   // un article peut ainsi apparaître dans plusieurs rubriques du blog.
-  function rubriquesDe(a) {
-    const autres = Array.isArray(a.autresRubriques) ? a.autresRubriques : String(a.autresRubriques || "").split(",");
-    return [...new Set([a.categorie, ...autres].map((r) => String(r || "").trim()).filter(Boolean))];
-  }
+  const rubriquesDe = S.rubriquesArticle;
 
   const rubriques = [...new Set(tous.flatMap(rubriquesDe))];
   let rubrique = null;

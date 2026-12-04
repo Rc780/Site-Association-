@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <script src="assets/js/config.js" defer></script>
+  <script src="data/articles.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body data-page="association">
@@ -94,6 +95,18 @@
             <a class="btn btn--ghost" href="article.html?a=partenariats-ensemble-plus-loin">Lire l'article sur nos partenariats</a>
           </div>
         </div>
+      </div>
+
+      <!-- Partenariats concrets : les articles de la rubrique « Partenariats » du blog, ajoutés automatiquement -->
+      <div class="wrap mt-l" data-bloc-articles>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nos partenariats en cours</p>
+            <h2>Ils avancent avec nous</h2>
+          </div>
+          <a class="lien-fleche" href="blog.html">Tout le blog</a>
+        </div>
+        <div data-articles data-rubrique="Partenariats" data-exclure="partenariats-ensemble-plus-loin" data-limite="6"></div>
       </div>
     </section>
 
