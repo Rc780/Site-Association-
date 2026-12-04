@@ -122,6 +122,11 @@ collections:
         label: Rubrique
         hint: "Ex. : Vie de l'association, Retour sur, Savoirs, Traduction, Ateliers de langues, Partenariats."
         widget: string
+      - name: autresRubriques
+        label: Autres rubriques
+        hint: "Facultatif : l'article apparaît aussi quand on filtre le blog sur ces rubriques. Ex. : Partenariats"
+        widget: list
+        required: false
       - { name: auteur, label: Signature, widget: string, default: "L'équipe de l'association" }
       - name: resume
         label: Résumé

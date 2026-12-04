@@ -11,7 +11,15 @@
   const $ = (id) => document.getElementById(id);
 
   const tous = S.articles();
-  const rubriques = [...new Set(tous.map((a) => a.categorie).filter(Boolean))];
+
+  // Rubrique principale (« categorie »), plus les « autresRubriques » facultatives :
+  // un article peut ainsi apparaître dans plusieurs rubriques du blog.
+  function rubriquesDe(a) {
+    const autres = Array.isArray(a.autresRubriques) ? a.autresRubriques : String(a.autresRubriques || "").split(",");
+    return [...new Set([a.categorie, ...autres].map((r) => String(r || "").trim()).filter(Boolean))];
+  }
+
+  const rubriques = [...new Set(tous.flatMap(rubriquesDe))];
   let rubrique = null;
   let requete = "";
 
@@ -44,8 +52,8 @@
   function rendre() {
     const q = normaliser(requete.trim());
     const liste = tous.filter((a) =>
-      (!rubrique || a.categorie === rubrique) &&
-      (!q || normaliser([a.titre, a.resume, a.categorie, a.contenu].join(" ")).includes(q)));
+      (!rubrique || rubriquesDe(a).includes(rubrique)) &&
+      (!q || normaliser([a.titre, a.resume, rubriquesDe(a).join(" "), a.contenu].join(" ")).includes(q)));
     const filtre = Boolean(rubrique || q);
 
     const compte = $("compte");
