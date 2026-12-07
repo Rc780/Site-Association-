@@ -437,6 +437,8 @@
   const page = document.body.dataset.page || "";
   const lienAdhesion = SITE.adhesionEnLigne || "contact.html#adhesion";
   const contact = SITE.contact || {};
+  // Le siège est un domicile : hors mentions légales, le site n'affiche que la ville.
+  contact.ville = (contact.codePostalVille || "").replace(/^\s*\d{4,5}\s*/, "");
   const telLien = (t) => "tel:" + String(t || "").replace(/[^\d+]/g, "");
 
   /* Logo de l'association (assets/img/) : texte foncé sur fond clair, texte clair sur fond
@@ -530,7 +532,7 @@
         <div>
           <h2>Nous trouver</h2>
           <ul>
-            ${contact.adresse || contact.codePostalVille ? `<li>${[contact.adresse, contact.codePostalVille].filter(Boolean).map(esc).join("<br>")}</li>` : ""}
+            ${contact.ville ? `<li>${esc(contact.ville)}</li>` : ""}
             ${contact.email ? `<li><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>` : ""}
             ${contact.telephone ? `<li><a href="${esc(telLien(contact.telephone))}">${esc(contact.telephone)}</a></li>` : ""}
           </ul>

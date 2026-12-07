@@ -102,6 +102,8 @@ et ouvrez http://localhost:4000.
 - **Aperçu de partage** (Facebook, WhatsApp…) : image `assets/img/partage.jpg` (1200 × 630).
 - **Fiche « organisation » pour Google** : `_includes/organisation.html`, sans numéro ni rue
   (le siège est un domicile : seule la ville est indiquée).
+- **Adresse du siège** : c'est un domicile. La rue n'apparaît que dans les mentions légales, comme la loi l'exige ;
+  le pied de page, la page Contact et le flyer n'affichent que la ville.
 - Les adresses complètes (plan du site, aperçus) sont calculées par GitHub Pages :
   elles suivent toutes seules le passage au nom de domaine.
 

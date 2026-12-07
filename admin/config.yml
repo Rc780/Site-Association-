@@ -163,7 +163,7 @@ collections:
             fields:
               - { name: email, label: E-mail, widget: string }
               - { name: telephone, label: Téléphone, widget: string, required: false }
-              - { name: adresse, label: Adresse, widget: string, required: false }
+              - { name: adresse, label: Adresse du siège, widget: string, required: false, hint: "Domicile : affichée seulement dans les mentions légales. Ailleurs, le site montre la ville." }
               - { name: codePostalVille, label: Code postal et ville, widget: string, required: false }
               - { name: permanences, label: Jours et horaires de permanence, widget: string, required: false }
           - { name: rna, label: Numéro RNA (mentions légales), widget: string, required: false }
