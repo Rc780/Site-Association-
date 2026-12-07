@@ -1,0 +1,22 @@
+---
+layout: null
+# Plan du site pour Google, généré par GitHub Pages à chaque modification
+# (les articles du blog s'y ajoutent tout seuls).
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/" | absolute_url }}</loc></url>
+  <url><loc>{{ "/association.html" | absolute_url }}</loc></url>
+  <url><loc>{{ "/activites.html" | absolute_url }}</loc></url>
+  <url><loc>{{ "/agenda.html" | absolute_url }}</loc></url>
+  <url><loc>{{ "/blog.html" | absolute_url }}</loc></url>
+  <url><loc>{{ "/contact.html" | absolute_url }}</loc></url>
+{%- for fichier in site.data.articles %}
+  <url>
+    <loc>{{ "/article.html?a=" | append: fichier[0] | absolute_url | xml_escape }}</loc>
+    {%- if fichier[1].date %}
+    <lastmod>{{ fichier[1].date | date: "%Y-%m-%d" }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>

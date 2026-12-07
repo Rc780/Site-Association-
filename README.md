@@ -69,6 +69,7 @@ et `assets/img/favicon.svg` (icône d'onglet).
 **Couleurs et polices** : en haut de `assets/css/style.css` (variables `--sable`, `--cannelle`, `--noyer`…).
 
 **Textes des pages** (missions, activités, association) : directement dans les fichiers `.html`.
+Le titre et la description affichés par Google sont en tête de chaque page, entre les deux lignes `---`.
 
 **Langues du mot de bienvenue** (carte de la page d'accueil) : liste `SALUTS` dans `assets/js/main.js`.
 
@@ -93,7 +94,34 @@ et ouvrez http://localhost:4000.
 2. Source : « Deploy from a branch », choisissez la branche principale et le dossier `/ (root)`.
 3. Le site est publié à l'adresse indiquée, en général `https://<compte>.github.io/<dépôt>/`.
 
-Un nom de domaine personnalisé peut être ajouté dans la même page des réglages.
+## Référencement (Google)
+
+- **Titres et descriptions** : en tête de chaque page (`title`, `description`), pensés pour les recherches
+  « association Prunus amygdalus », « association culturelle Castillon-la-Bataille » et « traduction arabe Libourne ».
+- **Plan du site** : `sitemap.xml`, généré automatiquement ; les nouveaux articles du blog s'y ajoutent seuls.
+- **Aperçu de partage** (Facebook, WhatsApp…) : image `assets/img/partage.jpg` (1200 × 630).
+- **Fiche « organisation » pour Google** : `_includes/organisation.html`, sans numéro ni rue
+  (le siège est un domicile : seule la ville est indiquée).
+- Les adresses complètes (plan du site, aperçus) sont calculées par GitHub Pages :
+  elles suivent toutes seules le passage au nom de domaine.
+
+## Passer au nom de domaine (prunus-amygdalus.fr)
+
+Une fois le domaine acheté **au nom de l'association** :
+
+1. GitHub, **Settings → Pages → Custom domain** : saisir `prunus-amygdalus.fr`, puis **Save**
+   (GitHub ajoute alors un fichier `CNAME` au dépôt). Toujours faire cette étape **avant** les réglages DNS.
+2. Chez le bureau d'enregistrement, zone DNS du domaine :
+   - 4 enregistrements `A` pour `@` : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` ;
+   - 4 enregistrements `AAAA` pour `@` : `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` ;
+   - 1 enregistrement `CNAME` pour `www` vers `rc780.github.io` (avec un point final, `rc780.github.io.`,
+     si le bureau d'enregistrement le demande, comme OVHcloud) ;
+   - supprimer les autres enregistrements `A`/`AAAA` de `@` créés par défaut (page de parking).
+3. Revenir dans **Settings → Pages** et cocher **Enforce HTTPS** dès que l'option apparaît (jusqu'à 24 h).
+4. Remplacer l'adresse `https://rc780.github.io/Site-Association-/` par `https://prunus-amygdalus.fr/`
+   dans `admin/config.yml` (`site_url`, `display_url`) et dans ce fichier.
+
+L'ancienne adresse en `github.io` redirige ensuite vers le domaine.
 
 ## Organisation des fichiers
 
@@ -108,6 +136,8 @@ assets/js/contact.js     formulaire de contact
 data/evenements.js       agenda (généré à partir de _data/evenements/)
 data/articles.js         blog (généré à partir de _data/articles/)
 _data/                   les contenus modifiables depuis l'administration
+_includes/               balises de référencement communes aux pages
+sitemap.xml, robots.txt  plan du site et consignes pour les moteurs (générés)
 admin/                   l'administration (Sveltia CMS) et sa configuration
 logo/                    le logo, en SVG et PNG
 ```

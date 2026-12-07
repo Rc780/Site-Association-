@@ -1,0 +1,30 @@
+{%- comment -%}
+  Référencement commun aux pages : titre, description, adresse canonique
+  et aperçu de partage (Facebook, WhatsApp, LinkedIn…).
+  Chaque page donne son titre et sa description dans son en-tête (entre les ---).
+  Les adresses complètes sont calculées par GitHub Pages (site.url + site.baseurl) :
+  elles suivront toutes seules le passage au nom de domaine.
+{%- endcomment -%}
+{%- assign seo_adresse = page.url | absolute_url -%}
+{%- assign seo_image = page.image | default: "/assets/img/partage.jpg" | absolute_url -%}
+<title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+{%- unless page.canonical == false %}
+  <link rel="canonical" href="{{ seo_adresse }}">
+{%- endunless %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ site.data.reglages.nom | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+{%- unless page.canonical == false %}
+  <meta property="og:url" content="{{ seo_adresse }}">
+{%- endunless %}
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.data.reglages.nom | escape }}, association culturelle à Castillon-la-Bataille">
+  <meta name="twitter:card" content="summary_large_image">
+{%- if page.organisation %}
+{% include organisation.html %}
+{%- endif %}

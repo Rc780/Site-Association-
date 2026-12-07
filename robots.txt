@@ -1,0 +1,9 @@
+---
+layout: null
+# Généré par GitHub Pages. Les moteurs ne lisent ce fichier qu'à la racine
+# du domaine : il servira dès le passage au nom de domaine.
+---
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

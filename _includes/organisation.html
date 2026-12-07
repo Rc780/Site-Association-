@@ -1,0 +1,38 @@
+{%- comment -%}
+  Fiche « organisation » lue par Google (données structurées schema.org).
+  Volontairement sans numéro ni rue : le siège est un domicile, on ne donne que la ville.
+  Le nom, l'e-mail, les identifiants et les réseaux viennent des réglages du site.
+{%- endcomment -%}
+{%- assign r = site.data.reglages -%}
+{%- assign cp = r.contact.codePostalVille | split: " " | first -%}
+{%- assign ville = r.contact.codePostalVille | remove_first: cp | strip -%}
+{%- assign reseaux = "" | split: "" -%}
+{%- for reseau in r.reseaux -%}
+  {%- if reseau[1] and reseau[1] != "" -%}{%- assign reseaux = reseaux | push: reseau[1] -%}{%- endif -%}
+{%- endfor %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": {{ r.nom | jsonify }},
+    "alternateName": {{ "Association " | append: r.nom | jsonify }},
+    "description": "Association culturelle loi 1901 à Castillon-la-Bataille, près de Libourne : action culturelle, ateliers de langues, traduction et interprétariat arabe-français.",
+    "url": {{ "/" | absolute_url | jsonify }},
+    "logo": {{ "/logo/prunus-amygdalus-logo.png" | absolute_url | jsonify }},
+    "image": {{ "/assets/img/partage.jpg" | absolute_url | jsonify }},
+    "email": {{ r.contact.email | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": {{ cp | jsonify }},
+      "addressLocality": {{ ville | jsonify }},
+      "addressCountry": "FR"
+    },
+    "areaServed": ["Castillon-la-Bataille", "Libourne", "Gironde"],
+    "knowsLanguage": ["fr", "ar"],
+    "identifier": [
+      { "@type": "PropertyValue", "propertyID": "RNA", "value": {{ r.rna | jsonify }} },
+      { "@type": "PropertyValue", "propertyID": "SIREN", "value": {{ r.siren | remove: " " | jsonify }} }
+    ]{% if reseaux.size > 0 %},
+    "sameAs": {{ reseaux | jsonify }}{% endif %}
+  }
+  </script>
