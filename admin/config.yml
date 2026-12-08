@@ -51,7 +51,6 @@ collections:
         default: culture
         options:
           - { label: Action culturelle, value: culture }
-          - { label: Ateliers de langues, value: langues }
           - { label: Traduction & accompagnement, value: traduction }
           - { label: Rencontres, value: rencontre }
           - { label: Vie associative, value: vie-asso }
@@ -120,7 +119,7 @@ collections:
       - { name: date, label: Date de publication, widget: datetime, type: date, default: "{{now}}" }
       - name: categorie
         label: Rubrique
-        hint: "Ex. : Vie de l'association, Retour sur, Savoirs, Traduction, Ateliers de langues, Partenariats."
+        hint: "Ex. : Vie de l'association, Retour sur, Savoirs, Traduction, Partenariats."
         widget: string
       - name: autresRubriques
         label: Autres rubriques

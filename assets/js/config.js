@@ -14,7 +14,6 @@ window.SITE = Object.assign({{ site.data.reglages | jsonify }}, {
   // Catégories de l'agenda (la clé est celle choisie dans l'administration)
   categories: {
     culture: "Action culturelle",
-    langues: "Ateliers de langues",
     traduction: "Traduction & accompagnement",
     rencontre: "Rencontres",
     "vie-asso": "Vie associative"

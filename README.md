@@ -11,7 +11,7 @@ Il comprend un agenda interactif, un blog et un espace de rédaction pour ajoute
 | --- | --- |
 | Accueil | `index.html` |
 | L'association (mission, partenariats) | `association.html` |
-| Nos activités (culture, ateliers de langues, traduction) | `activites.html` |
+| Nos activités (culture, traduction) | `activites.html` |
 | Agenda (calendrier, liste, filtres, ajout à son agenda) | `agenda.html` |
 | Blog et articles | `blog.html`, `article.html?a=…` |
 | Contact, adhésion, bénévolat, partenariat | `contact.html` |
