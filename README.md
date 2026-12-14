@@ -23,7 +23,7 @@ Un thème sombre s'active automatiquement selon le réglage de l'appareil (bouto
 
 ## Gérer le contenu : l'administration
 
-Adresse : **https://rc780.github.io/Site-Association-/admin/**
+Adresse : **https://prunus-amygdalus.com/admin/**
 
 On y gère, avec des formulaires, sans toucher au code :
 
@@ -107,11 +107,11 @@ et ouvrez http://localhost:4000.
 - Les adresses complètes (plan du site, aperçus) sont calculées par GitHub Pages :
   elles suivent toutes seules le passage au nom de domaine.
 
-## Passer au nom de domaine (prunus-amygdalus.fr)
+## Passer au nom de domaine (prunus-amygdalus.com)
 
 Une fois le domaine acheté **au nom de l'association** :
 
-1. GitHub, **Settings → Pages → Custom domain** : saisir `prunus-amygdalus.fr`, puis **Save**
+1. GitHub, **Settings → Pages → Custom domain** : saisir `prunus-amygdalus.com`, puis **Save**
    (GitHub ajoute alors un fichier `CNAME` au dépôt). Toujours faire cette étape **avant** les réglages DNS.
 2. Chez le bureau d'enregistrement, zone DNS du domaine :
    - 4 enregistrements `A` pour `@` : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` ;
@@ -120,7 +120,7 @@ Une fois le domaine acheté **au nom de l'association** :
      si le bureau d'enregistrement le demande, comme OVHcloud) ;
    - supprimer les autres enregistrements `A`/`AAAA` de `@` créés par défaut (page de parking).
 3. Revenir dans **Settings → Pages** et cocher **Enforce HTTPS** dès que l'option apparaît (jusqu'à 24 h).
-4. Remplacer l'adresse `https://rc780.github.io/Site-Association-/` par `https://prunus-amygdalus.fr/`
+4. Remplacer l'adresse `https://rc780.github.io/Site-Association-/` par `https://prunus-amygdalus.com/`
    dans `admin/config.yml` (`site_url`, `display_url`) et dans ce fichier.
 
 L'ancienne adresse en `github.io` redirige ensuite vers le domaine.

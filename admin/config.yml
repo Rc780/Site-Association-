@@ -14,8 +14,8 @@ backend:
     uploadMedia: "Ajouter la photo « {{path}} »"
     deleteMedia: "Supprimer la photo « {{path}} »"
 
-site_url: https://rc780.github.io/Site-Association-/
-display_url: https://rc780.github.io/Site-Association-/
+site_url: https://prunus-amygdalus.com/
+display_url: https://prunus-amygdalus.com/
 
 # Photos envoyées depuis l'administration
 media_folder: assets/img
